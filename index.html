@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Commission Guidelines</title>
+
+	<style>
+		:root {
+			--background: #f7f4ee;
+			--paper: #fffdf8;
+			--ink: #1f1f1f;
+			--muted: #6f6a61;
+			--line: #ded7cc;
+			--accent: #2f2a24;
+			--accent-soft: #eee7dc;
+			--shadow: rgba(41, 34, 25, 0.12);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			background:
+				linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)),
+				repeating-linear-gradient(
+					0deg,
+					var(--background),
+					var(--background) 31px,
+					rgba(31, 31, 31, 0.035) 32px
+				);
+			color: var(--ink);
+			font-family: "Courier New", Courier, monospace;
+			line-height: 1.7;
+		}
+
+		a {
+			color: inherit;
+		}
+
+		.Page {
+			width: min(980px, calc(100% - 32px));
+			margin: 48px auto;
+		}
+
+		.Document {
+			background: var(--paper);
+			border: 1px solid var(--line);
+			border-radius: 22px;
+			box-shadow: 0 24px 70px var(--shadow);
+			overflow: hidden;
+		}
+
+		.Header {
+			padding: 42px 46px 34px;
+			border-bottom: 1px solid var(--line);
+			background:
+				radial-gradient(circle at top right, rgba(47, 42, 36, 0.08), transparent 34%),
+				var(--paper);
+		}
+
+		.Eyebrow {
+			margin: 0 0 12px;
+			color: var(--muted);
+			font-size: 0.82rem;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: clamp(2.2rem, 6vw, 4.6rem);
+			line-height: 1;
+			font-weight: 700;
+			letter-spacing: -0.08em;
+		}
+
+		.Subtitle {
+			max-width: 720px;
+			margin: 22px 0 0;
+			color: var(--muted);
+			font-size: 1rem;
+		}
+
+		.RuleRef {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 38px;
+			margin-right: 8px;
+			padding: 2px 7px;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			background: var(--accent-soft);
+			color: var(--muted);
+			font-size: 0.74rem;
+			line-height: 1.4;
+		}
+.Content {
+			padding: 18px 46px 46px;
+		}
+
+		.Section {
+			padding: 30px 0;
+			border-bottom: 1px dashed var(--line);
+		}
+
+		.Section:last-child {
+			border-bottom: 0;
+			padding-bottom: 0;
+		}
+
+		h2 {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			margin: 0 0 18px;
+			font-size: 1.35rem;
+			letter-spacing: -0.04em;
+		}
+
+		h2::before {
+			content: "§";
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			background: var(--accent-soft);
+			color: var(--accent);
+			font-size: 1rem;
+		}
+
+		ul {
+			margin: 0;
+			padding-left: 22px;
+		}
+
+		li {
+			margin: 0 0 14px;
+			padding-left: 8px;
+		}
+
+		li:last-child {
+			margin-bottom: 0;
+		}
+
+		strong {
+			font-weight: 700;
+			background: linear-gradient(transparent 58%, rgba(47, 42, 36, 0.13) 58%);
+		}
+
+		.Notice {
+			margin-top: 30px;
+			padding: 18px 20px;
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			background: var(--accent-soft);
+			color: var(--muted);
+			font-size: 0.92rem;
+		}
+
+		.Footer {
+			padding: 24px 46px 34px;
+			border-top: 1px solid var(--line);
+			color: var(--muted);
+			font-size: 0.82rem;
+			background: rgba(238, 231, 220, 0.34);
+		}
+
+		@media (max-width: 700px) {
+			.Page {
+				width: min(100% - 20px, 980px);
+				margin: 20px auto;
+			}
+
+			.Header,
+			.Content,
+			.Footer {
+				padding-left: 24px;
+				padding-right: 24px;
+			}
+
+			.Header {
+				padding-top: 32px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<main class="Page">
+		<article class="Document">
+			<header class="Header">
+				<p class="Eyebrow">@alex.setasync</p>
+				<h1>Commission Guidelines</h1>
+				<p class="Subtitle">
+					These are my commission guidelines. They explain how I handle payment, delivery, development, and deadlines before a commission begins, so the process is clear and agreed from the start.
+				</p>
+			</header>
+
+			<div class="Content">
+				<section class="Section" id="payment">
+					<h2>Payment</h2>
+					<ul>
+						<li><span class="RuleRef">1.1</span> We will agree the total price before any work begins.</li>
+						<li><span class="RuleRef">1.2</span> <strong>50% upfront</strong> is required to reserve the slot and confirm the start date.</li>
+						<li><span class="RuleRef">1.3</span> While I work, I will usually share progress updates so you can give feedback early. These updates are a courtesy and are not guaranteed.</li>
+						<li><span class="RuleRef">1.4</span> Once the work is complete, I will provide a demo via a private game link or a video. After you approve the demo, the <strong>remaining 50%</strong> is due <strong>before</strong> final files are delivered.</li>
+						<li><span class="RuleRef">1.5</span> If I need to cancel the commission for any reason, including personal circumstances, I will refund the upfront payment in full. This is an allowed outcome under HiddenDevs rule 2.2.1 and similar guidelines.</li>
+					</ul>
+				</section>
+
+				<section class="Section" id="delivery">
+					<h2>Delivery</h2>
+					<ul>
+						<li><span class="RuleRef">2.1</span> Final delivery is provided as <strong>RBXM</strong> or <strong>RBXL</strong>.</li>
+						<li><span class="RuleRef">2.2</span> I can help with installation into an existing game where feasible, but installation and integration into existing systems is not included by default unless we agree it in writing.</li>
+					</ul>
+				</section>
+
+				<section class="Section" id="development">
+					<h2>Development</h2>
+					<ul>
+						<li><span class="RuleRef">3.1</span> I may choose to use reputable libraries such as ProfileService and Requirement.lua, unless you raise an objection.</li>
+						<li><span class="RuleRef">3.2</span> I may use LLM-based tools to speed up parts of development, for example brainstorming, refactoring, or generating a first draft, but I do not use them as a substitute for understanding.</li>
+						<li><span class="RuleRef">3.3</span> I remain fully responsible for the code. Every line is reviewed, understood, and intentionally written into the final deliverable by me. I maintain complete control over structure, quality, and correctness throughout.</li>
+					</ul>
+				</section>
+
+				<section class="Section" id="deadline">
+					<h2>Deadline</h2>
+					<ul>
+						<li><span class="RuleRef">4.1</span> We will agree a deadline in <strong>days, weeks, or months</strong>.</li>
+						<li><span class="RuleRef">4.2</span> The deadline starts once the upfront payment has been received and I am cleared to begin development.</li>
+						<li><span class="RuleRef">4.3</span> If I miss the agreed deadline, you may request a <strong>full refund of the upfront payment</strong>. In that case, you will not owe the remaining 50%, and the commission will be treated as cancelled.</li>
+						<li><span class="RuleRef">4.4</span> If you do not request a full refund and continue working with me, you cannot later randomly change your mind and enforce the prior deadline unless I exceed a reasonable amount of time since our last communication.</li>
+						<li><span class="RuleRef">4.5</span> Missing a deadline is not a violation of HiddenDevs rule 2.2.1 or similar guidelines.</li>
+					</ul>
+				</section>
+
+				<section class="Section" id="specification">
+					<h2>Scope & Specification</h2>
+					<ul>
+						<li><span class="RuleRef">5.1</span> It is your responsibility to provide a clear and accurate description of your requirements. The specification should be detailed enough to avoid ambiguity.</li>
+						<li><span class="RuleRef">5.2</span> I am not required to develop features beyond a reasonable interpretation of your written description.</li>
+						<li><span class="RuleRef">5.3</span> I am not obligated to request clarification where a reasonable interpretation can be made. If a dispute arises regarding interpretation, a marketplace moderator may be asked to review and decide.</li>
+					</ul>
+				</section>
+
+				<section class="Section" id="materials">
+					<h2>Materials & References</h2>
+					<ul>
+						<li><span class="RuleRef">6.1</span> I do not accept game links, product files, reference images, videos, or similar materials as a substitute for a written specification.</li>
+						<li><span class="RuleRef">6.2</span> If such materials are shared, they will be treated as supplementary only and will not override or replace your written description.</li>
+						<li><span class="RuleRef">6.3</span> Requirements must not be omitted on the basis that they appear obvious within shared materials. Only explicitly described requirements will be considered binding.</li>
+					</ul>
+				</section>
+
+				<section class="Section" id="service-scope">
+					<h2>Service Scope</h2>
+					<ul>
+						<li><span class="RuleRef">7.1</span> Unless otherwise specified, I provide a programming service only.</li>
+						<li><span class="RuleRef">7.2</span> Any assets, resources, or materials I create or source outside of programming are provided on a voluntary and demonstrative basis.</li>
+						<li><span class="RuleRef">7.3</span> Concerns or complaints regarding the quality, suitability, or inclusion of such non-programming assets are not considered valid unless explicitly agreed as part of the commission.</li>
+					</ul>
+				</section>
+
+				<div class="Notice">
+					Before work begins, the price, deadline, scope, and delivery format should be clearly agreed in writing.
+				</div>
+			</div>
+
+			<footer class="Footer">
+				Last updated: 2026.<br>
+				This agreement undergoes constant modification, a version history is kept via the reputable platform GitHub - we are both only binded by the version that existed at the point of your acceptance of this agreement.
+			</footer>
+		</article>
+	</main>
+</body>
+</html>
