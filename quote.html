@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Commission Breakdown</title>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: Arial, Helvetica, sans-serif;
+			background: #f3f4f6;
+			color: #111827;
+		}
+
+		.Page {
+			max-width: 900px;
+			margin: 32px auto;
+			padding: 24px;
+			background: white;
+			border: 1px solid #d1d5db;
+			border-radius: 10px;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+		}
+
+		.Header {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: 16px;
+			border-bottom: 2px solid #e5e7eb;
+			padding-bottom: 16px;
+			margin-bottom: 20px;
+		}
+
+		.Header h1 {
+			margin: 0 0 6px;
+			font-size: 28px;
+		}
+
+		.Header p {
+			margin: 0;
+			color: #6b7280;
+		}
+
+		.FormGrid {
+			display: grid;
+			grid-template-columns: 1fr 220px;
+			gap: 16px;
+			margin-bottom: 20px;
+		}
+
+		label {
+			display: block;
+			font-size: 13px;
+			font-weight: bold;
+			margin-bottom: 6px;
+			color: #374151;
+		}
+
+		input, select {
+			width: 100%;
+			padding: 10px;
+			border: 1px solid #cbd5e1;
+			border-radius: 6px;
+			font-size: 15px;
+			background: white;
+		}
+
+		button {
+			border: none;
+			border-radius: 6px;
+			padding: 10px 14px;
+			font-size: 14px;
+			font-weight: bold;
+			cursor: pointer;
+		}
+
+		.ButtonPrimary {
+			background: #2563eb;
+			color: white;
+		}
+
+		.ButtonSecondary {
+			background: #e5e7eb;
+			color: #111827;
+		}
+
+		.ButtonDanger {
+			background: #fee2e2;
+			color: #991b1b;
+		}
+
+		.Actions {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.Summary {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 12px;
+			margin-bottom: 20px;
+		}
+
+		.SummaryCard {
+			border: 1px solid #e5e7eb;
+			background: #f9fafb;
+			border-radius: 8px;
+			padding: 14px;
+		}
+
+		.SummaryCard span {
+			display: block;
+			font-size: 12px;
+			font-weight: bold;
+			color: #6b7280;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			margin-bottom: 5px;
+		}
+
+		.SummaryCard strong {
+			font-size: 22px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 10px;
+		}
+
+		th, td {
+			border-bottom: 1px solid #e5e7eb;
+			padding: 10px;
+			text-align: left;
+			vertical-align: middle;
+		}
+
+		th {
+			background: #f9fafb;
+			font-size: 13px;
+			color: #374151;
+		}
+
+		.ValueCell {
+			font-weight: bold;
+			white-space: nowrap;
+		}
+
+		.SmallInput {
+			max-width: 120px;
+		}
+
+		.EmptyMessage {
+			padding: 22px;
+			text-align: center;
+			color: #6b7280;
+			border: 1px dashed #cbd5e1;
+			border-radius: 8px;
+			margin-top: 12px;
+		}
+
+		.PublishNote {
+			display: none;
+			margin-top: 20px;
+			padding-top: 14px;
+			border-top: 1px solid #e5e7eb;
+			font-size: 12px;
+			color: #6b7280;
+		}
+
+		@media (max-width: 700px) {
+			.Page {
+				margin: 0;
+				border-radius: 0;
+			}
+
+			.Header, .FormGrid, .Summary {
+				grid-template-columns: 1fr;
+				display: grid;
+			}
+
+			table, thead, tbody, th, td, tr {
+				display: block;
+			}
+
+			thead {
+				display: none;
+			}
+
+			tr {
+				border: 1px solid #e5e7eb;
+				border-radius: 8px;
+				margin-bottom: 10px;
+				padding: 8px;
+			}
+
+			td {
+				border: none;
+				padding: 7px;
+			}
+		}
+
+		@media print {
+			body {
+				background: white;
+			}
+
+			.Page {
+				margin: 0;
+				max-width: none;
+				box-shadow: none;
+				border: none;
+				border-radius: 0;
+			}
+
+			.NoPrint {
+				display: none !important;
+			}
+
+			input, select {
+				border: none;
+				padding: 0;
+				font: inherit;
+				appearance: none;
+			}
+
+			.PublishNote {
+				display: block;
+			}
+
+			th {
+				background: #f3f4f6 !important;
+				-webkit-print-color-adjust: exact;
+				print-color-adjust: exact;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="Page">
+		<section class="Header">
+			<div>
+				<h1 id="DisplayTitle">Commission Breakdown</h1>
+				<p>Weighted task pricing based on difficulty.</p>
+			</div>
+
+			<div class="Actions NoPrint">
+				<button class="ButtonSecondary" onclick="AddTask()">Add Task</button>
+				<button class="ButtonPrimary" onclick="Publish()">Publish / Print</button>
+			</div>
+		</section>
+
+		<section class="FormGrid NoPrint">
+			<div>
+				<label for="CommissionTitle">Commission Title</label>
+				<input id="CommissionTitle" type="text" placeholder="Example: Roblox Round System" oninput="Update()">
+			</div>
+
+			<div>
+				<label for="TotalPrice">Total Price</label>
+				<input id="TotalPrice" type="number" min="0" step="0.01" placeholder="0.00" oninput="Update()">
+			</div>
+		</section>
+
+		<section class="Summary">
+			<div class="SummaryCard">
+				<span>Total Price</span>
+				<strong id="SummaryPrice">$0.00</strong>
+			</div>
+			<div class="SummaryCard">
+				<span>Total Difficulty</span>
+				<strong id="SummaryDifficulty">0</strong>
+			</div>
+			<div class="SummaryCard">
+				<span>Price Per Point</span>
+				<strong id="SummaryPointValue">$0.00</strong>
+			</div>
+		</section>
+
+		<section>
+			<h2>Tasks</h2>
+			<table id="TaskTable">
+				<thead>
+					<tr>
+						<th>Task</th>
+						<th style="width: 160px;">Difficulty</th>
+						<th style="width: 160px;">Worth</th>
+						<th class="NoPrint" style="width: 90px;">Action</th>
+					</tr>
+				</thead>
+				<tbody id="TaskBody"></tbody>
+			</table>
+
+			<div id="EmptyMessage" class="EmptyMessage">No tasks added yet.</div>
+		</section>
+
+		<div class="PublishNote">
+			Generated using a weighted commission breakdown. Each task value is calculated from its difficulty share of the total commission price.<br>
+			Prices are a rough estimate derived from the tasks difficulty compared to other tasks that formed the total price, each task's price may not be used independantly.
+		</div>
+	</main>
+
+	<script>
+		let Tasks = [];
+
+		function FormatMoney(Value) {
+			return "$" + Number(Value || 0).toFixed(2);
+		}
+
+		function GetTotalPrice() {
+			return Number(document.getElementById("TotalPrice").value) || 0;
+		}
+
+		function GetTotalDifficulty() {
+			return Tasks.reduce(function(Total, Task) {
+				return Total + (Number(Task.Difficulty) || 0);
+			}, 0);
+		}
+
+		function AddTask() {
+			Tasks.push({
+				Name: "",
+				Difficulty: 1
+			});
+
+			Update();
+		}
+
+		function RemoveTask(Index) {
+			Tasks.splice(Index, 1);
+			Update();
+		}
+
+		function SetTaskName(Index, Value) {
+			Tasks[Index].Name = Value;
+			Update(false);
+		}
+
+		function SetTaskDifficulty(Index, Value) {
+			Tasks[Index].Difficulty = parseFloat(Value) || 0;
+			Update();
+		}
+
+		function TempDifficulty(Index, Value) {
+			Tasks[Index].Difficulty = Value; // don't force parse mid-typing
+		}
+
+		function Update(ShouldRenderTasks = true) {
+			const Title = document.getElementById("CommissionTitle").value.trim() || "Commission Breakdown";
+			const TotalPrice = GetTotalPrice();
+			const TotalDifficulty = GetTotalDifficulty();
+			const PointValue = TotalDifficulty > 0 ? TotalPrice / TotalDifficulty : 0;
+
+			document.title = Title;
+			document.getElementById("DisplayTitle").textContent = Title;
+			document.getElementById("SummaryPrice").textContent = FormatMoney(TotalPrice);
+			document.getElementById("SummaryDifficulty").textContent = TotalDifficulty;
+			document.getElementById("SummaryPointValue").textContent = FormatMoney(PointValue);
+			document.getElementById("EmptyMessage").style.display = Tasks.length === 0 ? "block" : "none";
+
+			if (ShouldRenderTasks) {
+				RenderTasks();
+			}
+		}
+
+		function RenderTasks() {
+			const Body = document.getElementById("TaskBody");
+			const TotalPrice = GetTotalPrice();
+			const TotalDifficulty = GetTotalDifficulty();
+
+			Body.innerHTML = "";
+
+			Tasks.forEach(function(Task, Index) {
+				const Difficulty = parseFloat(Task.Difficulty) || 0;
+				const Worth = TotalDifficulty > 0 ? TotalPrice * (Difficulty / TotalDifficulty) : 0;
+
+				const Row = document.createElement("tr");
+				Row.innerHTML = `
+					<td>
+						<input value="${EscapeHtml(Task.Name)}" placeholder="Task name" oninput="SetTaskName(${Index}, this.value)">
+					</td>
+					<td>
+						<input class="SmallInput" type="text" inputmode="decimal" value="${Difficulty}" onchange="SetTaskDifficulty(${Index}, this.value)" oninput="TempDifficulty(${Index}, this.value)">
+					</td>
+					<td class="ValueCell">${FormatMoney(Worth)}</td>
+					<td class="NoPrint">
+						<button class="ButtonDanger" onclick="RemoveTask(${Index})">Remove</button>
+					</td>
+				`;
+
+				Body.appendChild(Row);
+			});
+		}
+
+		function EscapeHtml(Value) {
+			return String(Value || "")
+				.replaceAll("&", "&amp;")
+				.replaceAll("<", "&lt;")
+				.replaceAll(">", "&gt;")
+				.replaceAll('"', "&quot;")
+				.replaceAll("'", "&#039;");
+		}
+
+		function Publish() {
+			Update();
+			window.print();
+		}
+
+		AddTask();
+	</script>
+</body>
+</html>
